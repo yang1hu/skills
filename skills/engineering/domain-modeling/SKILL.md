@@ -41,6 +41,8 @@ Create files lazily: only when you have something to write. If no `GLOSSARY.md` 
 
 ## During the session
 
+In a bot review, check existing definitions in approved sources or ask the product rules bot for a missing reference. Cite the applicable definition. Keep new or conflicting meanings open for the product owner. In a discussion-only session, show proposed glossary and ADR changes in chat and skip all file updates below.
+
 ### Challenge against the glossary
 
 When the user uses a term that conflicts with the existing language in `GLOSSARY.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"

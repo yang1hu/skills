@@ -19,7 +19,7 @@ Reach for it when the build is too big for one agent [session](https://www.aiher
 
 ## Prerequisites
 
-`to-spec` publishes the spec as an issue, so [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) must first configure a tracker and the triage-label vocabulary for this repo. Either kind of tracker works: a real tracker like GitHub, or local markdown files under `.scratch/`, which work with no extra setup.
+For publication, [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) configures a tracker and triage labels. A discussion draft can stay in chat without a tracker.
 
 ## The spec is a decision record
 
@@ -29,7 +29,7 @@ So the spec does not validate or decide anything. It records what you decided, i
 
 ## Seams before prose
 
-Before it writes anything, `to-spec` sketches the **seams** where the feature will be tested, and checks them with you. It prefers existing seams to new ones, and picks the highest seam it can. The ideal number of seams for a change is one.
+Before writing, `to-spec` sketches the **seams** where the feature will be tested. It prefers the highest existing seam that covers the behaviour. In a bot team, QA can point to a prior approval for the same revision, interface, behaviour and coverage. The spec records that source. Any unresolved seam keeps the spec in draft for you.
 
 Other skills use those agreed seams later. [tdd](https://aihero.dev/skills-tdd) works only at seams you agreed in advance. [code-review](https://aihero.dev/skills-code-review) reviews the diff against the spec, so a seam nobody agreed to shows up as a review finding. Both connections go through this document. That is why you should take the seam conversation seriously here, and not leave it for implementation.
 

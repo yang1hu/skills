@@ -26,7 +26,15 @@ The **design tree** is the model of the subject: decisions with decisions hangin
 
 Inside a round, every question has a fixed format: numbered and titled behind a `❓`, then the body, then the agent's recommended answer alone on a `➡️` line. This format lets you answer a round by number ("1 yes, 2 the second option, 3 no, here's why") instead of by quoting questions back. The format has one known problem. The recommendation sometimes argues *against* the question as it was worded, so agreeing with the recommendation means answering "no" to the question. When that happens, answer the recommendation and say so.
 
-The other half of the design is the split between facts and decisions. Facts are the skill's own job. When a frontier question needs something the [environment](https://www.aihero.dev/ai-coding-dictionary/environment) can settle, the agent dispatches a [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) to find out rather than asking you. Decisions are yours, and the agent must wait for them. An agent running `grilling` that answers its own decisions has broken the skill. The session ends when the frontier is empty. The agent then waits for you to confirm a shared understanding before it acts on what you agreed.
+The agent checks facts in the [environment](https://www.aihero.dev/ai-coding-dictionary/environment) itself or with an authorised [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent). In a bot team the coordinator can also ask a teammate for evidence before it brings you a question.
+
+| Question | Who answers |
+| --- | --- |
+| What rule already applies? | Product cites the approved rule and its scope. |
+| What happens today? | Engineering checks the implementation. QA can supply a counterexample or a test result. |
+| Who can make a new choice? | A bot can settle a reversible technical detail you explicitly delegated. People own business rules, scope, acceptance criteria and final sign-off. |
+
+You see the sources for settled answers and the questions still open. The interview ends with your confirmation.
 
 The frontier has one limit. The agent chooses it by judgement; it does not compute it from a graph. So it can put two questions in one round and only later find that one answer should have changed the other. The only guard is to tell it. That reopens the affected branch in the next round.
 
@@ -61,7 +69,7 @@ This is the most common objection to rounds, and the frontier answers it. A roun
 The confirmation gate exists for this. The skill is finished when you say the understanding is shared, not when the frontier empties. Weaker and faster [models](https://www.aihero.dev/ai-coding-dictionary/model) still skip the gate. Users report this most often on lower-effort or non-frontier models, which collapse "interview until shared understanding" into a couple of questions and an outline. If yours does it, the reliable fix is a line in your own `AGENTS.md` or `CLAUDE.md` telling the agent not to implement without permission.
 
 **It answered its own questions instead of asking me.**
-That is a bug in the run, and it is the reason the skill's text separates facts from decisions. It happens most when another skill runs `grilling` to resolve a ticket, and the agent takes that task as permission to keep moving. The same constraint is why there is no async mode. People have asked for a variant that reads a GitHub issue and posts one consolidated decision memo, and that is a different skill, because a grilling session that nobody answers has produced the agent's opinion rather than yours.
+Check the source or delegation beside each answer. An earlier decision can settle the same question for the same revision. A missing reply, an outdated rule or a recommendation leaves the question open. An unattended worker returns those questions to its coordinator.
 
 **Can I cap the number of questions?**
 No, and a cap is out of scope on purpose. Some plans need three questions and some need fifty; a fixed ceiling either truncates the hard case or feels arbitrary on the easy one. The intended control is plain language. Tell it to wrap up, or stop and accept the plan where it stands. If a session is running very long, the cause is usually that the scope was too big; break the work up and grill the pieces.

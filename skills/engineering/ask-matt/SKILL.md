@@ -14,6 +14,8 @@ A **flow** is a path through the skills. Most paths run along one **main flow**,
 
 ## The main flow: idea → ship
 
+In a bot team, both interview entry points use `/grilling` to check evidence with the relevant teammate before asking a human. Carry agreed test seams and their sources through `/to-spec` and `/to-tickets` so `/tdd` can verify them without repeating the interview.
+
 The route most work travels. You have an idea and want it built.
 
 1. **`/grill-with-docs`** sharpens the idea by interview. Start here whenever you are **working in a working directory**: it's stateful, retaining what it learns in `GLOSSARY.md` and ADRs. (No working directory? Use `/grill-me` instead, covered under Standalone. Both run the same `/grilling` primitive; `grill-with-docs` is the one that leaves a paper trail, which makes it the better of the two whenever a repo is there to leave it in.)

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+For publication you need the issue tracker and triage label vocabulary. If missing, tell the user to run `/setup-matt-pocock-skills`. A discussion draft needs neither.
 
 ## Process
 
@@ -14,7 +14,7 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
 
-Check with the user that these seams match their expectations.
+In a bot team, first ask QA for any missing evidence of prior agreement. Verify and reuse an approved seam for the same revision, interface, behaviour and coverage. Check only unresolved seams with the user. If any remain open, publication is unauthorised or the review is discussion-only, return a draft in chat and stop before publishing or labelling.
 
 3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
 
@@ -57,6 +57,8 @@ Do NOT include specific file paths or code snippets. They may end up being outda
 Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
 
 ## Testing Decisions
+
+For a bot handoff, include each agreed public interface, what it covers and misses, and the approval reference and revision.
 
 A list of testing decisions that were made. Include:
 
